@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>家事の実績記録</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>家事の実績記録</h1>
+  <button id="settingsBtn" class="icon-btn" aria-label="設定">⚙️</button>
+</header>
+
+<main>
+  <!-- 担当者選択 -->
+  <section class="card">
+    <h2>だれがやった？</h2>
+    <div id="memberPicker" class="member-picker"></div>
+  </section>
+
+  <!-- 家事ボタン -->
+  <section class="card">
+    <h2>やった家事をタップ</h2>
+    <div id="choreGrid" class="chore-grid"></div>
+    <p class="hint">タップすると今日の記録に追加されます。</p>
+  </section>
+
+  <!-- 集計 -->
+  <section class="card">
+    <h2>ポイント</h2>
+    <div class="period-tabs" role="tablist">
+      <button data-period="today" class="period-tab active">今日</button>
+      <button data-period="week" class="period-tab">今週</button>
+      <button data-period="month" class="period-tab">今月</button>
+    </div>
+    <div id="statsArea"></div>
+  </section>
+
+  <!-- 連続記録 -->
+  <section class="card">
+    <h2>連続記録</h2>
+    <p class="big-number"><span id="streakDays">0</span>日</p>
+    <p class="hint">どちらかが1日1回以上記録した日が続いています。</p>
+  </section>
+
+  <!-- 週の振り返り -->
+  <section class="card">
+    <h2>週の振り返り</h2>
+    <div id="weeklyReview"></div>
+  </section>
+
+  <!-- 履歴 -->
+  <section class="card">
+    <h2>履歴</h2>
+    <div class="history-filter">
+      <label>担当者
+        <select id="historyFilter">
+          <option value="all">全員</option>
+        </select>
+      </label>
+    </div>
+    <ul id="historyList" class="history-list"></ul>
+  </section>
+</main>
+
+<!-- 設定モーダル -->
+<div id="settingsModal" class="modal" hidden>
+  <div class="modal-box">
+    <h2>設定</h2>
+    <h3>メンバー</h3>
+    <div id="memberEditor"></div>
+    <h3>家事</h3>
+    <div id="choreEditor"></div>
+    <div class="add-chore">
+      <input id="newChoreName" type="text" placeholder="家事の名前" maxlength="20">
+      <input id="newChorePoints" type="number" min="0" max="999" value="10" inputmode="numeric" aria-label="ポイント">
+      <button id="addChoreBtn" class="btn">追加</button>
+    </div>
+    <p class="hint">家事を削除しても、過去の記録は残ります。</p>
+    <div class="modal-actions">
+      <button id="resetDataBtn" class="btn danger">データをすべて消す</button>
+      <button id="closeSettingsBtn" class="btn primary">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- 記録編集モーダル -->
+<div id="editModal" class="modal" hidden>
+  <div class="modal-box">
+    <h2>記録を編集</h2>
+    <label>担当者
+      <select id="editMember"></select>
+    </label>
+    <label>家事
+      <select id="editChore"></select>
+    </label>
+    <label>日付
+      <input id="editDate" type="date">
+    </label>
+    <div class="modal-actions">
+      <button id="deleteRecordBtn" class="btn danger">この記録を削除</button>
+      <button id="saveEditBtn" class="btn primary">保存</button>
+      <button id="cancelEditBtn" class="btn">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
